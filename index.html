@@ -2,175 +2,89 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Jiarui Yao | Computer Science at UIUC</title>
-    <meta name="description" content="Jiarui Yao is a PhD student at the University of Illinois Urbana-Champaign studying reinforcement learning, language model reasoning, and AI agents.">
+    <meta name="description" content="Jiarui Yao is a computer science PhD student at UIUC. Research on reinforcement learning, language model reasoning, autonomous agents, and learning theory.">
     <link rel="icon" href="assets/favicon1.png" type="image/png">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <script src="js/publications.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script src="js/toc.js" defer></script>
+    <script src="js/theme.js" defer></script>
+    <script src="js/publications.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" crossorigin="anonymous" defer></script>
     <script src="js/news.js" defer></script>
-    <script src="js/gallery.js" defer></script>
-    <script src="js/toc.js" defer></script>
-    <script src="js/animations.js" defer></script>
-    <script src="js/theme.js" defer></script>
-    <script src="js/enhancements.js" defer></script>
     <script src="js/poetry.js" defer></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-    <!-- Scroll Progress Bar -->
-    <div class="scroll-progress" id="scrollProgress"></div>
-    
-    <!-- TOC Toggle Button -->
-    <button class="toc-toggle-btn" id="tocToggleBtn" title="Toggle navigation">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-    </button>
-    <div id="theme-switcher-container">
-        <button id="themeToggleBtn" aria-label="Switch color theme" class="theme-toggle-btn">
-            🌓
-            <span class="auto-label">auto</span>
+    <a class="skip" href="#publications">Skip to publications</a>
+    <aside class="rail">
+        <button id="tocToggleBtn" aria-controls="tocNav" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i> Menu</button>
+        <nav id="tocNav" aria-label="On this page">
+            <a href="#about" aria-current="location">About</a>
+            <a href="#news">News</a>
+            <a href="#publications">Publications</a>
+            <a href="#industry">Industry</a>
+            <a href="#education">Education</a>
+            <a href="#services">Services</a>
+        </nav>
+        <button id="themeToggleBtn" aria-label="Switch theme" title="Switch theme">
+            <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>Auto</span>
         </button>
-    </div>
-
-    <!-- Table of Contents -->
-    <nav class="toc" id="tocNav">
-        <div class="toc-content">
-            <h3 class="toc-title">Contents</h3>
-            <ul class="toc-list">
-                <li><a href="#about" class="toc-link">About</a></li>
-                <li><a href="#news" class="toc-link">News</a></li>
-                <li><a href="#research" class="toc-link">Research</a></li>
-                <li><a href="#publications" class="toc-link">Publications</a></li>
-                <li><a href="#education" class="toc-link">Education</a></li>
-                <li><a href="#industry" class="toc-link">Industry</a></li>
-                <li><a href="#services" class="toc-link">Services</a></li>
-                <li><a href="#gallery" class="toc-link">Gallery</a></li>
-                <li><a href="#misc" class="toc-link">Misc</a></li>
-            </ul>
-            <button class="back-to-top" id="backToTop" title="Back to top">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="18 15 12 9 6 15"></polyline>
-                </svg>
-            </button>
-        </div>
-    </nav>
-
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <div class="header-content">
-                <div class="header-text">
-                    <h1 class="name darkmode-ignore">Jiarui Yao</h1>
-                    <p class="title"><span id="phd-year-title"></span>PhD Student in Computer Science</p>
-                    <p class="title">University of Illinois Urbana-Champaign</p>
-                    <p class="title">Email: jiarui14 [at] illinois [dot] edu</p>
-                </div>
-                <div class="header-photo">
-                    <img src="assets/pic_jiarui-480.png" alt="Jiarui Yao" class="profile-photo">
-                </div>
+    </aside>
+    <main>
+        <header id="about">
+            <div class="intro">
+                <h1>Jiarui Yao</h1>
+                <p class="title"><span id="phd-year-title"></span>PhD Student in Computer Science · UIUC</p>
+            </div>
+            <img src="assets/pic_jiarui-480.png" alt="Jiarui Yao" class="profile-photo" width="480" height="641" fetchpriority="high">
+            <div class="bio">
+                <p>I work with <a href="https://tongzhang-ml.org/">Prof. Tong Zhang</a> at the University of Illinois Urbana-Champaign. I earned my B.Eng. in the
+                <a href="https://iiis.tsinghua.edu.cn/en/">Yao Class</a> at Tsinghua University.</p>
+                <p id="research">I study how <strong>reinforcement learning</strong> helps language models reason,
+                how to evaluate <strong>AI agents</strong> on open research problems, and what
+                <strong>learning theory</strong> tells us about making decisions with limited data.</p>
             </div>
             <div class="links">
-                <a href="mailto:jiarui14@illinois.edu"><i class="fas fa-envelope"></i> Email</a>
-                <a href="https://github.com/MaxwellJryao" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://scholar.google.com/citations?user=84fexSEAAAAJ" target="_blank"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
-                <a href="https://www.linkedin.com/in/jiarui-yao-a07281286/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                <a href="https://twitter.com/ExplainMiracles" target="_blank"><i class="fab fa-x-twitter"></i> Twitter</a>
-                <a href="https://reishiki.notion.site/blogs" target="_blank"><i class="fas fa-blog"></i> Blog</a>
+                <a href="mailto:jiarui14@illinois.edu" title="jiarui14@illinois.edu"><i class="fa-solid fa-envelope"></i><span class="mail-text">jiarui14 [at] illinois.edu</span><span class="mail-short">Email</span></a>
+                <a href="https://scholar.google.com/citations?user=84fexSEAAAAJ"><i class="fa-solid fa-graduation-cap"></i>Google Scholar</a>
+                <a href="https://github.com/MaxwellJryao"><i class="fa-brands fa-github"></i>GitHub</a>
+                <a href="https://www.linkedin.com/in/jiarui-yao-a07281286/"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
+                <a href="https://twitter.com/ExplainMiracles" title="X (Twitter)" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i><span class="twitter-label">Twitter</span></a>
+                <a href="https://reishiki.notion.site/blogs"><i class="fa-solid fa-pen-nib"></i>Blog</a>
             </div>
         </header>
 
-        <!-- About -->
-        <section class="section" id="about">
-            <h2>About</h2>
-            <p>
-                I’m <span id="phd-year-about">a</span> PhD student in computer science at the University of Illinois Urbana-Champaign,
-                advised by <a href="https://tongzhang-ml.org/" target="_blank">Prof. Tong Zhang</a>
-                in the Siebel School of Computing and Data Science.
-            </p>
-            <p>
-                We study how reinforcement learning helps language models reason.
-                In our recent work, we train models using feedback on their final answers
-                and test whether AI agents can independently rediscover mathematical results.
-            </p>
-            <p>
-                I earned my B.Eng. in the <a href="https://iiis.tsinghua.edu.cn/en/" target="_blank">Yao Class</a>
-                at Tsinghua University.
-                I’ve interned at NVIDIA and Amazon and worked as an AI algorithm researcher at Ubiquant.
-                Feel free to <a href="mailto:jiarui14@illinois.edu">email me</a> about research or just to say hello.
-            </p>
-        </section>
-
-        <!-- News -->
-        <section class="section" id="news">
-            <h2>News</h2>
-            <div id="news-container">
-                <p>Loading news...</p>
-            </div>
-        </section>
-
-        <!-- Research -->
-        <section class="section" id="research">
-            <h2>Research Interests</h2>
-            <p>
-                <strong>Reinforcement learning for language models.</strong>
-                How should we assign credit to individual tokens when we only know whether the final answer is correct?
-                We study this question in <a href="https://arxiv.org/abs/2601.10201">FRPO</a> and
-                <a href="https://arxiv.org/abs/2610.18738">Proximal KL</a>.
-            </p>
-            <p>
-                <strong>AI agents.</strong>
-                We build benchmarks to test what agents can do, from writing proofs in Lean
-                (<a href="https://arxiv.org/abs/2610.37739">OpenFrontiers</a>) to building interactive robot
-                simulations from real-world observations (<a href="https://arxiv.org/abs/2612.00957">RoboSimReady</a>).
-            </p>
-            <p>
-                <strong>Learning theory.</strong>
-                In our <a href="https://arxiv.org/abs/2609.13703">work on gap entropy</a>, we study how many
-                samples it takes to identify the best option when the rewards are noisy.
-            </p>
-        </section>
-
-        <!-- Publications -->
-        <section class="section" id="publications">
-            <h2>Selected Publications</h2>
-            <p class="publication-note">* Equal contribution · † Alphabetical order · <a href="https://scholar.google.com/citations?user=84fexSEAAAAJ&amp;sortby=pubdate" target="_blank">All papers on Google Scholar</a></p>
-            <div id="publications-container">
-                <!-- Publications will be loaded dynamically from publications.bib -->
-                <p>Loading publications...</p>
-            </div>
-        </section>
-
-        <!-- Education -->
-        <section class="section" id="education">
-            <h2>Education</h2>
-
-            <div class="experience">
-                <div class="exp-header">
-                    <strong>Ph.D. in Computer Science</strong>
-                    <span class="exp-date"><time id="phd-start" datetime="2024-08">Aug 2024</time> – Present</span>
+        <section id="news">
+            <div class="heading">
+                <h2 id="newsHeading">News</h2>
+                <div id="newsControls" hidden>
+                    <button aria-controls="news-container" aria-label="Newer news" title="Newer news"><i aria-hidden="true" class="fa-solid fa-arrow-up"></i></button>
+                    <button aria-controls="news-container" aria-label="Older news" title="Older news"><i aria-hidden="true" class="fa-solid fa-arrow-down"></i></button>
                 </div>
-                <div class="exp-org">University of Illinois Urbana-Champaign</div>
-                <p>Advised by <a href="https://tongzhang-ml.org/" target="_blank">Prof. Tong Zhang</a></p>
             </div>
+            <div id="news-container" role="region" aria-labelledby="newsHeading" tabindex="0"><p>Loading news…</p></div>
+        </section>
 
-            <div class="experience">
-                <div class="exp-header">
-                    <strong>B.Eng., Yao Class</strong>
-                    <span class="exp-date">Sep 2020 – Jul 2024</span>
+        <section id="publications">
+            <div class="pub-toolbar">
+                <div class="heading">
+                    <h2 id="pubHeading">Publications</h2>
+                    <div class="views" role="group" aria-label="Publication view">
+                        <button data-view="selected" aria-pressed="true">Selected</button>
+                        <button data-view="all" aria-pressed="false">All <span id="total"></span></button>
+                        <button data-view="year" aria-pressed="false">By year</button>
+                    </div>
                 </div>
-                <div class="exp-org">Tsinghua University</div>
-                <p>Institute for Interdisciplinary Information Sciences</p>
+                <div id="yearNav" role="group" aria-label="Filter papers by year" hidden></div>
+            </div>
+            <p id="pubStatus" class="sr-only" role="status"></p>
+            <div id="publications-container" role="region" aria-labelledby="pubHeading"><a href="https://scholar.google.com/citations?user=84fexSEAAAAJ">View papers on Google Scholar ↗</a></div>
+            <div class="pub-foot">
+                <small>* Equal contribution <span>·</span> † Alphabetical order</small>
+                <button id="pubExpand" aria-controls="publications-container" aria-expanded="false" hidden>Expand all ↗</button>
+                <a href="https://scholar.google.com/citations?user=84fexSEAAAAJ&amp;sortby=pubdate">Google Scholar ↗</a>
             </div>
         </section>
 
@@ -196,7 +110,28 @@
             </ul>
         </section>
 
-        <!-- Services -->
+        <section class="section" id="education">
+            <h2>Education</h2>
+
+            <div class="experience">
+                <div class="exp-header">
+                    <strong>Ph.D. in Computer Science</strong>
+                    <span class="exp-date"><time id="phd-start" datetime="2024-08">Aug 2024</time> – Present</span>
+                </div>
+                <div class="exp-org">University of Illinois Urbana-Champaign</div>
+                <p>Advised by <a href="https://tongzhang-ml.org/" target="_blank">Prof. Tong Zhang</a></p>
+            </div>
+
+            <div class="experience">
+                <div class="exp-header">
+                    <strong>B.Eng., Yao Class</strong>
+                    <span class="exp-date">Sep 2020 – Jul 2024</span>
+                </div>
+                <div class="exp-org">Tsinghua University</div>
+                <p>Institute for Interdisciplinary Information Sciences</p>
+            </div>
+        </section>
+
         <section class="section" id="services">
             <h2>Academic Services</h2>
             <dl class="service-list">
@@ -209,47 +144,25 @@
             </dl>
         </section>
 
-        <!-- Gallery -->
-        <section class="section" id="gallery">
-            <h2>Gallery</h2>
-            <div id="gallery-container">
-                <p>Loading gallery...</p>
-            </div>
-            <div class="gallery-view-all">
-                <a href="gallery.html">View all photos <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </section>
-
-        <!-- Misc -->
-        <section class="section" id="misc">
-            <h2>Misc</h2>
+        <footer>
             <p>Outside of research, I enjoy badminton, swimming, and working out.</p>
-        </section>
-
-        <!-- Poetry Display -->
-        <div class="poetry-container" id="poetryContainer">
-            <div class="poetry-content">
-                <div class="poetry-label">Random Chinese Poetry</div>
-                <div class="poetry-text" id="poetryText">Loading...</div>
-                <div class="poetry-author" id="poetryAuthor"></div>
+            <div class="verse" lang="zh-Hans">
+                <span id="poetryText"></span>
+                <span id="poetryAuthor"></span>
+                <button id="poetryRefresh" aria-label="换一首" title="换一首"><i class="fa-solid fa-rotate"></i></button>
             </div>
-            <button class="poetry-refresh" id="poetryRefresh" title="换一首 / Refresh">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="23 4 23 10 17 10"></polyline>
-                    <polyline points="1 20 1 14 7 14"></polyline>
-                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-                </svg>
-            </button>
-        </div>
-
-        <!-- Footer -->
-        <footer class="footer">
-            <p>&copy; <span id="currentYear"></span> Jiarui Yao. All rights reserved.</p>
-            <p style="margin-top: 0.5em; font-size: 0.9em; opacity: 0.7;">
-                Template: <a href="https://github.com/MaxwellJryao/MaxwellJryao.github.io" target="_blank" style="color: inherit; text-decoration: underline;">MaxwellJryao.github.io</a>
-            </p>
+            <div class="colophon">
+                <span>© <span id="currentYear"></span> Jiarui Yao</span>
+                <a href="https://github.com/MaxwellJryao/MaxwellJryao.github.io">Source</a>
+                <a href="#about">Back to top ↑</a>
+            </div>
         </footer>
-    </div>
+    </main>
+    <dialog id="paperDialog" aria-labelledby="dialogTitle">
+        <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+        <h3 id="dialogTitle"></h3>
+        <div id="dialogBody"></div>
+    </dialog>
     <script>
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
@@ -263,9 +176,7 @@
             const month = Number(campusDate.find(part => part.type === 'month').value);
             const index = year - startYear - (month < startMonth ? 1 : 0);
             const ordinal = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth'][index];
-            const article = ordinal === 'Eighth' ? 'an' : 'a';
             document.getElementById('phd-year-title').textContent = ordinal ? `${ordinal}-year ` : '';
-            document.getElementById('phd-year-about').textContent = ordinal ? `${article} ${ordinal.toLowerCase()}-year` : 'a';
         }
 
         updatePhdYear();

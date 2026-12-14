@@ -1,58 +1,23 @@
-/**
- * Custom Theme Switcher (Dark -> Auto -> Light Cycle)
- * Defaults to 'light' on every page load.
- */
-document.addEventListener('DOMContentLoaded', () => {
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    if (!themeToggleBtn) return;
-
-    const body = document.body;
-
-    const THEME_CYCLE = ['dark', 'auto', 'light'];
-    let currentTheme = 'light'; // In-session state
-
-    const DAY_START_HOUR = 6;
-    const DAY_END_HOUR = 18;
-
-    /**
-     * Applies the selected theme.
-     * @param {string} theme - 'light', 'dark', or 'auto'
-     */
-    function applyTheme(theme) {
-        currentTheme = theme;
-        let actualTheme = theme;
-
-        if (theme === 'auto') {
-            const currentHour = new Date().getHours();
-            actualTheme = (currentHour >= DAY_START_HOUR && currentHour < DAY_END_HOUR) ? 'light' : 'dark';
-            themeToggleBtn.classList.add('auto-mode');
-        } else {
-            themeToggleBtn.classList.remove('auto-mode');
-        }
-
-        if (actualTheme === 'dark') {
-            body.classList.add('darkmode--activated');
-        } else {
-            body.classList.remove('darkmode--activated');
-        }
+(() => {
+    const button = document.getElementById('themeToggleBtn');
+    const modes = ['auto', 'light', 'dark'];
+    const icons = ['fa-circle-half-stroke', 'fa-sun', 'fa-moon'];
+    const device = matchMedia('(prefers-color-scheme: dark)');
+    let index = 0;
+    try { index = Math.max(0, modes.indexOf(localStorage.getItem('theme'))); } catch {}
+    function apply() {
+        const mode = modes[index];
+        document.documentElement.dataset.theme = mode === 'auto' ? (device.matches ? 'dark' : 'light') : mode;
+        button.querySelector('i').className = 'fa-solid ' + icons[index];
+        button.querySelector('span').textContent = mode;
+        button.title = 'Switch to ' + modes[(index + 1) % modes.length] + ' theme';
+        button.setAttribute('aria-label', mode + ' theme. ' + button.title);
     }
-
-    /**
-     * Gets the next theme in the cycle.
-     * @returns {string} The next theme name.
-     */
-    function getNextTheme() {
-        const currentIndex = THEME_CYCLE.indexOf(currentTheme);
-        const nextIndex = (currentIndex + 1) % THEME_CYCLE.length;
-        return THEME_CYCLE[nextIndex];
-    }
-
-    // Event Listener for the toggle button
-    themeToggleBtn.addEventListener('click', () => {
-        const nextTheme = getNextTheme();
-        applyTheme(nextTheme);
+    button.addEventListener('click', () => {
+        index = (index + 1) % modes.length;
+        try { localStorage.setItem('theme', modes[index]); } catch {}
+        apply();
     });
-
-    // Apply 'light' theme on initial load
-    applyTheme('light');
-});
+    device.addEventListener('change', apply);
+    apply();
+})();

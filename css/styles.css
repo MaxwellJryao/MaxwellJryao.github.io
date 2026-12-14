@@ -44,7 +44,7 @@ h1,h2,h3,p,ul,dl,dd { margin:0; }
 h1,h2 { color:var(--ink); font-family:var(--serif); font-weight:400; letter-spacing:-.045em; line-height:1.1; }
 h1 { font-size:clamp(4.2rem,7vw,5.65rem); letter-spacing:-.065em; line-height:1.05; margin-left:-.035em; }
 h1 em { margin-left:.035em; color:var(--blue); font-family:'Times New Roman',serif; letter-spacing:-.058em; }
-h2 { font-size:2.43rem; }
+h2 { font-size:2.43rem; text-wrap:balance; }
 strong,dt { font-weight:600; color:var(--ink); }
 ul { list-style:none; padding:0; }
 a,button { color:var(--blue); text-decoration:none; }
@@ -252,7 +252,7 @@ footer { font-size:.94rem; color:var(--secondary); }
 .colophon a:last-child { margin-left:auto; }
 
 @media (min-width:900px) {
-    #education,#services { display:grid; grid-template-columns:32% minmax(0,1fr); row-gap:24px; }
+    #education,#services { display:grid; grid-template-columns:max(35%,350px) minmax(0,1fr); row-gap:24px; }
     #education h2 { grid-row:span 2; }
     .service-list,.experience { margin-top:5px; }
     .experience + .experience { border-top:1px solid var(--fine); padding-top:20px; }
@@ -342,4 +342,45 @@ footer { font-size:.94rem; color:var(--secondary); }
     main { width:100%; margin:0; padding:0; }
     header { padding-top:0; }
     .publication, .experience, .industry-list { break-inside:avoid; }
+}
+
+/* The bluebird is a single page companion. Only the sprite itself is clickable. */
+#bluebird, .bird-particle {
+    position:fixed; top:0; left:0; z-index:4;
+    image-rendering:pixelated;
+    pointer-events:none;
+}
+#bluebird {
+    width:62px; height:57px; touch-action:manipulation;
+    pointer-events:auto; user-select:none;
+}
+#bluebird canvas, #campus canvas, .pixel-icon canvas {
+    display:block; width:100%; image-rendering:pixelated; pointer-events:none;
+}
+#bluebird canvas { height:100%; filter:drop-shadow(0 1px 0 var(--paper)); }
+[data-theme="dark"] #bluebird canvas { filter:drop-shadow(0 0 1px #c0e1ff); }
+#bluebird[data-flying] { will-change:transform; }
+body:has(#tocNav.open) #bluebird, body:has(dialog[open]) #bluebird { visibility:hidden; }
+.pixel-icon {
+    display:inline-block; vertical-align:middle; margin:0 0 .09em .32em;
+    width:26px; height:26px; line-height:0; position:relative;
+}
+.pixel-icon::before { content:""; position:absolute; inset:-7px; }
+.pixel-icon:hover canvas, .pixel-icon:focus-visible canvas { transform:translateY(-2px); }
+#campus { display:block; width:100%; margin:0 auto 22px; }
+#campus:disabled, .pixel-icon:disabled { cursor:default; }
+.verse { margin-bottom:3px; }
+#birdToggle { color:var(--secondary); }
+#birdToggle:hover { color:var(--blue); text-decoration:underline; }
+@media (max-width:760px) {
+    .pixel-icon { width:22px; height:22px; }
+    #bluebird { width:46px; height:44px; }
+    .colophon { gap:10px; flex-wrap:wrap; }
+}
+@media (max-width:399px) {
+    #industry h2, #services h2 { font-size:clamp(1.51rem,7.6vw,1.76rem); }
+    .colophon { font-size:.71rem; gap:7px; }
+}
+@media print {
+    #bluebird, #campus, .bird-particle, .pixel-icon, #birdToggle { display:none !important; }
 }

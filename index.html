@@ -15,6 +15,7 @@
     <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js" defer></script>
     <script src="js/news.js" defer></script>
     <script src="js/poetry.js" defer></script>
+    <script src="js/bluebird.js" defer></script>
 </head>
 <body>
     <a class="skip" href="#publications">Skip to publications</a>
@@ -203,13 +204,20 @@
                 <span id="poetryAuthor"></span>
                 <button id="poetryRefresh" aria-label="换一首" title="换一首"><i class="fa-solid fa-rotate"></i></button>
             </div>
+            <button id="campus" hidden aria-label="Call the bluebird to the campus">
+                <canvas width="508" height="90" aria-hidden="true"></canvas>
+            </button>
             <div class="colophon">
                 <span>© <span id="currentYear"></span> Jiarui Yao</span>
                 <a href="https://github.com/MaxwellJryao/MaxwellJryao.github.io">Source</a>
+                <button id="birdToggle" hidden>Hide bird</button>
                 <a href="#about">Back to top ↑</a>
             </div>
         </footer>
     </main>
+    <button id="bluebird" hidden aria-label="Play with the bluebird" title="Say hi!">
+        <canvas width="26" height="24" aria-hidden="true"></canvas>
+    </button>
     <dialog id="paperDialog" aria-labelledby="dialogTitle">
         <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
         <h3 id="dialogTitle"></h3>

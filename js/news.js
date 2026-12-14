@@ -25,6 +25,7 @@
             controls.hidden = range <= 1;
             up.disabled = container.scrollTop <= 1;
             down.disabled = container.scrollTop >= range - 1;
+            container.classList.toggle('more', !down.disabled);
         }
         function scrollNews(direction) {
             const step = Math.max(1, container.clientHeight - 32);

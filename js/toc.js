@@ -42,6 +42,7 @@
             const targetSection = document.getElementById(targetId);
 
             if (targetSection) {
+                document.getElementById('tocNav').classList.remove('visible');
                 const targetPosition = targetSection.offsetTop - 80; // Offset for better positioning
                 window.scrollTo({
                     top: targetPosition,

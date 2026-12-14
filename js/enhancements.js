@@ -103,7 +103,7 @@ function initImageLazyLoad() {
  */
 function enhanceSmoothScroll() {
     // Add smooth scroll to anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    document.querySelectorAll('a[href^="#"]:not(.toc-link)').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const href = this.getAttribute('href');
             if (href === '#' || href === '#!') return;

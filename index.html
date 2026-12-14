@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jiarui Yao</title>
+    <title>Jiarui Yao | Computer Science at UIUC</title>
+    <meta name="description" content="Jiarui Yao is a PhD student at the University of Illinois Urbana-Champaign studying reinforcement learning, language model reasoning, and AI agents.">
     <link rel="icon" href="assets/favicon1.png" type="image/png">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +37,7 @@
         </svg>
     </button>
     <div id="theme-switcher-container">
-        <button id="themeToggleBtn" class="theme-toggle-btn">
+        <button id="themeToggleBtn" aria-label="Switch color theme" class="theme-toggle-btn">
             🌓
             <span class="auto-label">auto</span>
         </button>
@@ -52,6 +53,7 @@
                 <li><a href="#research" class="toc-link">Research</a></li>
                 <li><a href="#publications" class="toc-link">Publications</a></li>
                 <li><a href="#education" class="toc-link">Education</a></li>
+                <li><a href="#industry" class="toc-link">Industry</a></li>
                 <li><a href="#services" class="toc-link">Services</a></li>
                 <li><a href="#gallery" class="toc-link">Gallery</a></li>
                 <li><a href="#misc" class="toc-link">Misc</a></li>
@@ -70,8 +72,8 @@
             <div class="header-content">
                 <div class="header-text">
                     <h1 class="name darkmode-ignore">Jiarui Yao</h1>
-                    <p class="title">Second-year CS PhD Student</p>
-                    <p class="title">University of Illinois, Urbana-Champaign</p>
+                    <p class="title"><span id="phd-year-title"></span>PhD Student in Computer Science</p>
+                    <p class="title">University of Illinois Urbana-Champaign</p>
                     <p class="title">Email: jiarui14 [at] illinois [dot] edu</p>
                 </div>
                 <div class="header-photo">
@@ -83,7 +85,7 @@
                 <a href="https://github.com/MaxwellJryao" target="_blank"><i class="fab fa-github"></i> GitHub</a>
                 <a href="https://scholar.google.com/citations?user=84fexSEAAAAJ" target="_blank"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
                 <a href="https://www.linkedin.com/in/jiarui-yao-a07281286/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                <a href="https://twitter.com/ExplainMiracles" target="_blank"><i class="fab fa-x-twitter"></i> X (Twitter)</a>
+                <a href="https://twitter.com/ExplainMiracles" target="_blank"><i class="fab fa-x-twitter"></i> Twitter</a>
                 <a href="https://reishiki.notion.site/blogs" target="_blank"><i class="fas fa-blog"></i> Blog</a>
             </div>
         </header>
@@ -92,18 +94,21 @@
         <section class="section" id="about">
             <h2>About</h2>
             <p>
-                I am a second-year CS PhD student at the Siebel School of Computing and Data Science,
-                University of Illinois at Urbana-Champaign, advised by
-                <a href="https://tongzhang-ml.org/" target="_blank">Prof. Tong Zhang</a>.
-                
-                My research focuses on reinforcement learning and large language models, with particular
-                interests in autonomous agents learning, model reasoning, and their interdisciplinary applications.
-                
-                Before my PhD, I received my B.Eng. from <a href="https://iiis.tsinghua.edu.cn/en/" target="_blank">Yao Class (IIIS)</a> at Tsinghua University.
-
-                I interned at Amazon, Ubiquant Hedge Fund, etc.
+                I’m <span id="phd-year-about">a</span> PhD student in computer science at the University of Illinois Urbana-Champaign,
+                advised by <a href="https://tongzhang-ml.org/" target="_blank">Prof. Tong Zhang</a>
+                in the Siebel School of Computing and Data Science.
             </p>
-            <p>Feel free to drop me an email if you are interested in my research or just want to chat!</p>
+            <p>
+                We study how reinforcement learning helps language models reason.
+                In our recent work, we train models using feedback on their final answers
+                and test whether AI agents can independently rediscover mathematical results.
+            </p>
+            <p>
+                I earned my B.Eng. in the <a href="https://iiis.tsinghua.edu.cn/en/" target="_blank">Yao Class</a>
+                at Tsinghua University.
+                I’ve interned at NVIDIA and Amazon and worked as an AI algorithm researcher at Ubiquant.
+                Feel free to <a href="mailto:jiarui14@illinois.edu">email me</a> about research or just to say hello.
+            </p>
         </section>
 
         <!-- News -->
@@ -117,16 +122,29 @@
         <!-- Research -->
         <section class="section" id="research">
             <h2>Research Interests</h2>
-            <p class="research-interests">
-                Reinforcement Learning, Large Language Models, Autonomous Agents, Model Reasoning,
-                and Interdisciplinary Applications
+            <p>
+                <strong>Reinforcement learning for language models.</strong>
+                How should we assign credit to individual tokens when we only know whether the final answer is correct?
+                We study this question in <a href="https://arxiv.org/abs/2601.10201">FRPO</a> and
+                <a href="https://arxiv.org/abs/2610.18738">Proximal KL</a>.
+            </p>
+            <p>
+                <strong>AI agents.</strong>
+                We build benchmarks to test what agents can do, from writing proofs in Lean
+                (<a href="https://arxiv.org/abs/2610.37739">OpenFrontiers</a>) to building interactive robot
+                simulations from real-world observations (<a href="https://arxiv.org/abs/2612.00957">RoboSimReady</a>).
+            </p>
+            <p>
+                <strong>Learning theory.</strong>
+                In our <a href="https://arxiv.org/abs/2609.13703">work on gap entropy</a>, we study how many
+                samples it takes to identify the best option when the rewards are noisy.
             </p>
         </section>
 
         <!-- Publications -->
         <section class="section" id="publications">
             <h2>Selected Publications</h2>
-            <p style="font-size: 0.85em; color: #888; margin-top: -0.5em; margin-bottom: 1em;">* indicates equal contribution</p>
+            <p class="publication-note">* Equal contribution · † Alphabetical order · <a href="https://scholar.google.com/citations?user=84fexSEAAAAJ&amp;sortby=pubdate" target="_blank">All papers on Google Scholar</a></p>
             <div id="publications-container">
                 <!-- Publications will be loaded dynamically from publications.bib -->
                 <p>Loading publications...</p>
@@ -140,32 +158,55 @@
             <div class="experience">
                 <div class="exp-header">
                     <strong>Ph.D. in Computer Science</strong>
-                    <span class="exp-date">2024 - Present</span>
+                    <span class="exp-date"><time id="phd-start" datetime="2024-08">Aug 2024</time> – Present</span>
                 </div>
-                <div class="exp-org">University of Illinois at Urbana-Champaign</div>
-                <p>Advisor: <a href="https://tongzhang-ml.org/" target="_blank">Prof. Tong Zhang</a></p>
+                <div class="exp-org">University of Illinois Urbana-Champaign</div>
+                <p>Advised by <a href="https://tongzhang-ml.org/" target="_blank">Prof. Tong Zhang</a></p>
             </div>
 
             <div class="experience">
                 <div class="exp-header">
-                    <strong>B.Eng.</strong>
-                    <span class="exp-date">2020 - 2024</span>
+                    <strong>B.Eng., Yao Class</strong>
+                    <span class="exp-date">Sep 2020 – Jul 2024</span>
                 </div>
                 <div class="exp-org">Tsinghua University</div>
-                <p>Yao Class (Special Pilot CS Class)</p>
+                <p>Institute for Interdisciplinary Information Sciences</p>
             </div>
+        </section>
+
+        <section class="section" id="industry">
+            <h2>Industry Experience</h2>
+            <ul class="industry-list">
+                <li>
+                    <span class="company-logo"><img src="assets/companies/tencent.svg" alt="Tencent" width="146" height="20"></span>
+                    <span>Tencent Hunyuan Foundation Models</span>
+                </li>
+                <li>
+                    <span class="company-logo"><img src="assets/companies/nvidia.svg" alt="NVIDIA" width="117" height="35"></span>
+                    <span>Research Intern</span>
+                </li>
+                <li>
+                    <span class="company-logo"><img src="assets/companies/amazon.png" alt="Amazon" width="106" height="36"></span>
+                    <span>Applied Scientist Intern</span>
+                </li>
+                <li>
+                    <span class="company-logo"><img src="assets/companies/ubiquant.svg" alt="Ubiquant" width="143" height="27"></span>
+                    <span>AI Algorithm Researcher</span>
+                </li>
+            </ul>
         </section>
 
         <!-- Services -->
         <section class="section" id="services">
             <h2>Academic Services</h2>
-
-            <div class="service-category">
-                <p class="service-title">Conference Reviewer</p>
-                <p>ACL 2025, NAACL 2025, EMNLP 2025</p>
-                <p class="service-title">Journal Reviewer</p>
-                <p>SIMODS</p>
-            </div>
+            <dl class="service-list">
+                <dt>Area Chair</dt>
+                <dd>ACL Rolling Review (ARR)</dd>
+                <dt>Conference Reviewer</dt>
+                <dd>NeurIPS, ICLR, ACL, EMNLP, NAACL</dd>
+                <dt>Journal Reviewer</dt>
+                <dd>SIAM Journal on Mathematics of Data Science (SIMODS)</dd>
+            </dl>
         </section>
 
         <!-- Gallery -->
@@ -182,7 +223,7 @@
         <!-- Misc -->
         <section class="section" id="misc">
             <h2>Misc</h2>
-            <p>I enjoy playing badminton, swimming, and doing exercise during my free time.</p>
+            <p>Outside of research, I enjoy badminton, swimming, and working out.</p>
         </section>
 
         <!-- Poetry Display -->
@@ -211,6 +252,26 @@
     </div>
     <script>
         document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Advance on the first day of the enrollment month in Urbana-Champaign.
+        function updatePhdYear() {
+            const [startYear, startMonth] = document.getElementById('phd-start').dateTime.split('-').map(Number);
+            const campusDate = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'America/Chicago', year: 'numeric', month: 'numeric'
+            }).formatToParts(new Date());
+            const year = Number(campusDate.find(part => part.type === 'year').value);
+            const month = Number(campusDate.find(part => part.type === 'month').value);
+            const index = year - startYear - (month < startMonth ? 1 : 0);
+            const ordinal = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth'][index];
+            const article = ordinal === 'Eighth' ? 'an' : 'a';
+            document.getElementById('phd-year-title').textContent = ordinal ? `${ordinal}-year ` : '';
+            document.getElementById('phd-year-about').textContent = ordinal ? `${article} ${ordinal.toLowerCase()}-year` : 'a';
+        }
+
+        updatePhdYear();
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) updatePhdYear();
+        });
     </script>
 </body>
 </html>

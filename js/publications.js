@@ -36,8 +36,10 @@ class BibTeXParser {
             author: /author\s*=\s*\{([^}]+)\}/i,
             year: /year\s*=\s*\{([^}]+)\}/i,
             arxiv: /arxiv\s*=\s*\{([^}]+)\}/i,
+            proceedings: /proceedings\s*=\s*\{([^}]+)\}/i,
             webpage: /webpage\s*=\s*\{([^}]+)\}/i,
             code: /code\s*=\s*\{([^}]+)\}/i,
+            dataset: /dataset\s*=\s*\{([^}]+)\}/i,
             venues: /venues\s*=\s*\{([^}]+)\}/i,
             selected: /selected\s*=\s*\{([^}]+)\}/i,
             media: /media\s*=\s*\{([^}]+)\}/i
@@ -76,8 +78,10 @@ class BibTeXParser {
             year: parsed.year,
             venues: venues,
             arxiv: parsed.arxiv,
+            proceedings: parsed.proceedings,
             webpage: parsed.webpage,
             code: parsed.code,
+            dataset: parsed.dataset,
             selected: parsed.selected?.toLowerCase() === 'true',
             media: parsed.media
         };
@@ -147,6 +151,9 @@ class PublicationHTMLGenerator {
 
         // Build links
         const links = [];
+        if (pub.proceedings) {
+            links.push(`<a href="${pub.proceedings}" target="_blank">Proceedings</a>`);
+        }
         if (pub.arxiv) {
             links.push(`<a href="${pub.arxiv}" target="_blank">arXiv</a>`);
         }
@@ -155,6 +162,9 @@ class PublicationHTMLGenerator {
         }
         if (pub.code) {
             links.push(`<a href="${pub.code}" target="_blank">Code</a>`);
+        }
+        if (pub.dataset) {
+            links.push(`<a href="${pub.dataset}" target="_blank">Dataset</a>`);
         }
 
         const linksHTML = links.length > 0 ?
@@ -177,7 +187,7 @@ class PublicationHTMLGenerator {
             <div class="publication ${hasMediaClass}">
                 ${mediaHTML}
                 <div class="pub-details">
-                    <div class="pub-title">${pub.title}</div>
+                    <div class="pub-title">${pub.arxiv ? `<a href="${pub.arxiv}" target="_blank">${pub.title}</a>` : pub.title}</div>
                     <div class="pub-authors">${authorsHTML}</div>
                     <div class="pub-venues">
                         ${venuesHTML}

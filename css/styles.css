@@ -109,6 +109,9 @@ body.darkmode--activated .profile-photo:hover {
 }
 
 .toc-content {
+    max-height: calc(100dvh - 188px);
+    overflow-y: auto;
+    scrollbar-width: thin;
     background: var(--card-background-color);
     border-radius: 8px;
     padding: 16px;
@@ -118,6 +121,7 @@ body.darkmode--activated .profile-photo:hover {
 
 .toc-toggle-btn {
     position: fixed;
+    overflow: hidden;
     left: 20px;
     top: 40px;
     width: 40px;
@@ -207,7 +211,7 @@ body.darkmode--activated .profile-photo:hover {
 }
 
 .toc-list li {
-    margin-bottom: 8px;
+    margin-bottom: 4px;
 }
 
 .toc-link {
@@ -275,7 +279,7 @@ body.darkmode--activated .profile-photo:hover {
 .container {
     max-width: 900px;
     margin: 0 auto;
-    padding: 60px 40px;
+    padding: 44px 40px;
     width: 100%;
     box-sizing: border-box;
     overflow-x: hidden;
@@ -283,8 +287,7 @@ body.darkmode--activated .profile-photo:hover {
 
 /* Header */
 .header {
-    margin-bottom: 32px;
-    padding-bottom: 24px;
+    margin-bottom: 28px;
 }
 
 .header-content {
@@ -354,9 +357,10 @@ body.darkmode--activated .profile-photo:hover {
 
 .links {
     display: flex;
-    gap: 20px;
+    gap: 8px 16px;
     flex-wrap: wrap;
-    margin-top: 24px;
+    margin-top: 14px;
+    margin-left: -12px;
 }
 
 .links a {
@@ -495,7 +499,8 @@ body.darkmode--activated .profile-photo:hover {
 
 /* Sections */
 .section {
-    margin-bottom: 48px;
+    scroll-margin-top: 60px;
+    margin-bottom: 28px;
     padding: 32px;
     background-color: var(--card-background-color);
     border: 1px solid var(--border-color);
@@ -521,7 +526,7 @@ body.darkmode--activated .profile-photo:hover {
     font-size: 1.5rem;
     font-weight: 600;
     color: var(--heading-color);
-    margin-bottom: 20px;
+    margin-bottom: 14px;
     letter-spacing: -0.01em;
 }
 
@@ -547,8 +552,24 @@ body.darkmode--activated .profile-photo:hover {
     background-size: 100% 2px;
 }
 
-.research-interests {
-    color: var(--text-color-secondary);
+.section > p:last-child,
+.section .news-content p:last-child {
+    margin-bottom: 0;
+}
+
+.section .publication-note {
+    color: var(--text-color-tertiary);
+    font-size: 0.875rem;
+}
+
+.pub-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.pub-title a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 /* News */
@@ -708,7 +729,7 @@ body.darkmode--activated #publications-container {
 }
 
 .publication {
-    margin-bottom: 32px;
+    margin-bottom: 16px;
 }
 
 .publication:last-child {
@@ -1279,55 +1300,75 @@ body.darkmode--activated #publications-container {
 }
 
 .exp-date {
-    color: var(--text-color-muted);
+    color: var(--text-color-tertiary);
+    font-variant-numeric: tabular-nums;
     font-size: 0.95rem;
 }
 
 .exp-org {
-    color: var(--text-color-tertiary);
-    margin-bottom: 8px;
+    color: var(--text-color-secondary);
 }
 
 .experience p {
-    color: var(--text-color-tertiary);
-    font-size: 0.95rem;
-}
-
-/* Services */
-.service-category {
-    margin-bottom: 24px;
-}
-
-.service-category:last-child {
     margin-bottom: 0;
-}
-
-.service-title {
-    font-size: 1.125rem;
-    font-weight: 500;
-    color: var(--heading-color);
-    margin-bottom: 12px;
-}
-
-.service-list {
-    list-style: none;
-    padding-left: 0;
-}
-
-.service-list li {
     color: var(--text-color-tertiary);
     font-size: 0.95rem;
-    margin-bottom: 8px;
-    padding-left: 20px;
-    position: relative;
 }
 
-.service-list li:before {
-    content: "•";
-    color: var(--link-color);
-    font-weight: bold;
-    position: absolute;
-    left: 0;
+/* Industry experience */
+.industry-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 22px;
+}
+
+.industry-list li {
+    display: grid;
+    justify-items: center;
+    grid-template-rows: 54px auto;
+    gap: 12px;
+    padding: 0 8px;
+    text-align: center;
+    color: var(--text-color-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-wrap: balance;
+}
+
+.industry-list li + li {
+    border-left: 1px solid var(--border-color);
+}
+
+.company-logo {
+    display: grid;
+    place-items: center;
+    width: min(100%, 172px);
+    height: 54px;
+    border-radius: 6px;
+    background: white;
+}
+
+.company-logo img {
+    display: block;
+    max-width: 85%;
+    height: auto;
+}
+
+/* Academic services */
+.service-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-items: baseline;
+    gap: 14px 32px;
+}
+
+.service-list dt {
+    font-weight: 600;
+}
+
+.service-list dd {
+    color: var(--text-color-secondary);
 }
 
 /* Footer */
@@ -1417,7 +1458,6 @@ body {
 }
 
 /* Enhanced Button Hover Effects */
-.toc-toggle-btn,
 .theme-toggle-btn,
 .back-to-top {
     position: relative;
@@ -1487,9 +1527,24 @@ body {
     /* 移动端主题切换按钮 - 移到右上角并缩小 */
     #theme-switcher-container {
         left: auto;
-        right: 16px;
+        right: 3px;
         bottom: auto;
         top: 16px;
+    }
+
+    .toc-toggle-btn {
+        left: 3px;
+        top: 16px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .toc {
+        top: 60px;
+    }
+
+    .toc-content {
+        max-height: calc(100dvh - 76px);
     }
 
     .theme-toggle-btn {
@@ -1503,7 +1558,7 @@ body {
     }
 
     .container {
-        padding: 40px 16px;
+        padding: 24px 16px;
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
@@ -1511,6 +1566,8 @@ body {
     }
 
     .section {
+        padding: 20px;
+        margin-bottom: 20px;
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
@@ -1523,7 +1580,7 @@ body {
     .header-content {
         flex-direction: column-reverse;
         align-items: center;
-        gap: 24px;
+        gap: 6px;
         width: 100%;
         max-width: 100%;
     }
@@ -1535,18 +1592,22 @@ body {
     }
 
     .profile-photo {
-        width: 150px;
-        height: 150px;
+        width: 110px;
+        height: 110px;
     }
 
     .links {
         justify-content: center;
+        gap: 0 6px;
+        margin-left: 0;
         flex-wrap: wrap;
         width: 100%;
         max-width: 100%;
     }
 
     .links a {
+        padding: 8px 6px;
+        font-size: 0.875rem;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -1554,13 +1615,16 @@ body {
     }
 
     .name {
+        margin-bottom: 4px;
         font-size: 2rem;
         word-wrap: break-word;
         overflow-wrap: break-word;
     }
 
     .title {
-        font-size: 1rem;
+        font-size: 0.9375rem;
+        margin-bottom: 3px;
+        text-wrap: balance;
         word-wrap: break-word;
         overflow-wrap: break-word;
     }
@@ -1726,23 +1790,52 @@ body {
         max-width: 100%;
     }
 
-    /* Services */
-    .service-category {
-        width: 100%;
-        max-width: 100%;
+    .service-list {
+        display: block;
     }
 
-    .service-category p {
-        word-wrap: break-word;
-        overflow-wrap: break-word;
-        max-width: 100%;
+    .service-list dt:not(:first-child) {
+        margin-top: 16px;
     }
 
-    /* Research Interests */
-    .research-interests {
-        word-wrap: break-word;
-        overflow-wrap: break-word;
-        max-width: 100%;
+    .industry-list {
+        grid-template-columns: auto;
+        margin-top: 0;
+    }
+
+    .industry-list li {
+        grid-template-columns: min(43%, 154px) 1fr;
+        grid-template-rows: auto;
+        justify-items: start;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 0;
+        text-align: left;
+    }
+
+    .industry-list li:first-child {
+        padding-top: 0;
+    }
+
+    .industry-list li:last-child {
+        padding-bottom: 0;
+    }
+
+    .industry-list li + li {
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .company-logo {
+        height: 48px;
+    }
+
+    .company-logo img[alt="Amazon"] {
+        max-width: 68%;
+    }
+
+    .company-logo img[alt="NVIDIA"] {
+        max-width: 74%;
     }
 
     /* 数学公式 - 移动端防止溢出 */
